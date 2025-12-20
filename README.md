@@ -116,3 +116,9 @@ poetry run python -m skin_lesion_classifier.commands infer `
 ```
 
 ![img_4.png](img_4.png)
+
+### Логирование
+
+![img_5.png](img_5.png)
+
+![img_6.png](img_6.png)
