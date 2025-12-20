@@ -68,10 +68,9 @@ poetry install
 
 ```powershell
 poetry run pre-commit run -a
-poetry run black --check .
-poetry run isort --check-only .
-poetry run flake8
 ```
+
+![img_1.png](img_1.png)
 
 ### Проверка DVC
 
@@ -86,17 +85,13 @@ poetry run dvc repro get_data -f
 poetry run mlflow ui --backend-store-uri "sqlite:///mlflow.db" --host 127.0.0.1 --port 8080
 ```
 
-### Smoke-тест обучения на CPU
-
-```powershell
-poetry run python -m skin_lesion_classifier.commands train trainer.accelerator=cpu trainer.devices=1
-```
-
 ### Обучение на GPU
 
 ```powershell
 poetry run python -m skin_lesion_classifier.commands train trainer.accelerator=gpu trainer.devices=1
 ```
+
+![img_2.png](img_2.png)
 
 ### Обучение baseline_cnn
 
@@ -104,32 +99,20 @@ poetry run python -m skin_lesion_classifier.commands train trainer.accelerator=g
 poetry run python -m skin_lesion_classifier.commands train model=baseline_cnn trainer.accelerator=gpu trainer.devices=1
 ```
 
+![img_3.png](img_3.png)
+
 ### Чекпоинты
 
 ```powershell
 poetry run python -c "from pathlib import Path; p=Path('outputs/checkpoints'); print('exists:', p.exists()); print('ckpt_files:', [x.name for x in p.glob('*.ckpt')])"
 ```
 
-### Inference на одном изображении (CPU)
-
-```powershell
-poetry run python -m skin_lesion_classifier.commands infer `
-  infer.ckpt_path="outputs/checkpoints/best-epoch=1-val_macro_f1=0.3943.ckpt" `
-  infer.image_path="data/ham10000/images/00016.jpg" `
-  +trainer.accelerator=cpu +trainer.devices=1
-```
-
 ### Inference на одном изображении (GPU)
 
 ```powershell
 poetry run python -m skin_lesion_classifier.commands infer `
-  infer.ckpt_path="outputs/checkpoints/best-epoch=1-val_macro_f1=0.3943.ckpt" `
-  infer.image_path="data/ham10000/images/00016.jpg" `
-  +trainer.accelerator=gpu +trainer.devices=1
+  infer.ckpt_path="outputs/checkpoints/best-2-0.4362-v1.ckpt" `
+  infer.image_path="data/ham10000/images/00016.jpg"
 ```
 
-### Полный прогон DVC-пайплайна
-
-```powershell
-poetry run dvc repro -f
-```
+![img_4.png](img_4.png)
