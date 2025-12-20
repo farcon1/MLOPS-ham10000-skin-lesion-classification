@@ -1,0 +1,7 @@
+stages:
+  get_data:
+    cmd: poetry run python -m skin_lesion_classifier.commands download_data
+    outs:
+      - data/ham10000
+      - data/ham10000_index.csv
+      - data/ham10000_splits.json

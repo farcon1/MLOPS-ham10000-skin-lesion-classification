@@ -1,0 +1,16 @@
+_target_: skin_lesion_classifier.models.lit_module.SkinLesionLitModule
+
+backbone: efficientnet_b0
+pretrained: true
+num_classes: 7
+
+optimizer:
+  lr: 0.0003
+  weight_decay: 0.0001
+
+schedule:
+  enable: true
+  t_max_epochs: 3
+
+freeze:
+  freeze_epochs: 1

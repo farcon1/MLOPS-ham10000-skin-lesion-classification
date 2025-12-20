@@ -1,0 +1,18 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: poetry run python -m skin_lesion_classifier.commands download_data
+    outs:
+    - path: data/ham10000
+      hash: md5
+      md5: 628c0080e5e96f6620debb833fdb5546.dir
+      size: 699213820
+      nfiles: 10015
+    - path: data/ham10000_index.csv
+      hash: md5
+      md5: 1fd132aadb026bc979ce11d4e92eb78a
+      size: 200322
+    - path: data/ham10000_splits.json
+      hash: md5
+      md5: e1fa98f17becb9ec13653a25e8d70910
+      size: 120

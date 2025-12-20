@@ -1,0 +1,23 @@
+_target_: skin_lesion_classifier.data.datamodule.HAM10000DataModule
+
+data_dir: data/ham10000
+index_csv_path: data/ham10000_index.csv
+splits_json_path: data/ham10000_splits.json
+
+hf_dataset_id: kuchikihater/HAM10000
+
+image_size: 224
+batch_size: 16
+num_workers: 4
+
+split:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  random_state: 42
+
+limit:
+  enable: true
+  train_samples: 1200
+  val_samples: 300
+  test_samples: 300

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+outputs/
+mlruns/
+mlflow.db
+lightning_logs/
+data/ham10000/
+data/ham10000_index.csv
+data/ham10000_splits.json
+.dvc/cache/

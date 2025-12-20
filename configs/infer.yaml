@@ -1,0 +1,11 @@
+defaults:
+  - _self_
+  - model: efficientnet_b0
+
+infer:
+  ckpt_path: outputs/checkpoints/best.ckpt
+  image_path: sample.jpg
+  topk: 7
+trainer:
+  accelerator: gpu
+  devices: 1

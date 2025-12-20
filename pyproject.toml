@@ -1,0 +1,45 @@
+[tool.poetry]
+name = "ham10000-skin-lesion-classification"
+version = "0.1.0"
+description = "Skin lesion classification on HAM10000"
+authors = ["Nikita Zavadskiy <nik.zava@yandex.ru>"]
+readme = "README.md"
+packages = [{ include = "skin_lesion_classifier" }]
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.13"
+numpy = "<2"
+torchvision = "^0.17.2"
+pytorch-lightning = "^2.5.1"
+torchmetrics = "^1.4.0"
+hydra-core = "^1.3.2"
+omegaconf = "^2.3.0"
+mlflow = "^2.22.0"
+dvc = "^3.59.2"
+pandas = "^2.2.3"
+scikit-learn = "^1.5.2"
+pillow = "^10.4.0"
+datasets = "^2.21.0"
+fire = "^0.7.0"
+pre-commit = "^4.2.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.4.2"
+isort = "^5.13.2"
+flake8 = "^7.0.0"
+
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+py_version = 310
+
+[tool.pytest.ini_options]
+addopts = "-q"

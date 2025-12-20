@@ -1,0 +1,16 @@
+_target_: skin_lesion_classifier.models.lit_module.SkinLesionLitModule
+
+backbone: baseline_cnn
+pretrained: false
+num_classes: 7
+
+optimizer:
+  lr: 0.001
+  weight_decay: 0.0
+
+schedule:
+  enable: false
+  t_max_epochs: 3
+
+freeze:
+  freeze_epochs: 0
